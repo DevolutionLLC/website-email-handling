@@ -1,0 +1,22 @@
+# "org" ensures this Service is used with the correct Serverless Framework License Key.
+org: devolution
+# "service" is the name of this project. This will also be added to your AWS resource names.
+service: website-email-handling
+
+provider:
+  name: aws
+  region: eu-central-1
+  runtime: nodejs24.x
+  httpApi:
+    cors: true
+  # Uncomment to easily set up a custom domain. Read the docs for more details:
+  # https://www.serverless.com/framework/docs/providers/aws/guide/domains
+  # domain: api.example.com
+  environment:
+    SECRETS: ${ssm(raw):/website-email-handling/production}
+
+functions:
+  api:
+    handler: handler.handler
+    events:
+      - httpApi: "*"
